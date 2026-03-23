@@ -18,6 +18,8 @@ public class Main {
                     System.out.println(command.substring(5, 0 ) + "is a shell builtin");
                 } else if (command.endsWith(" exit")) {
                     System.out.println(command.substring(5, 0 ) + "is a shell builtin");
+                } else {
+                    System.out.println(command.substring(5, 0 ) + ": not found");
                 }
             } else if (command.startsWith("echo ")) {
                 System.out.println(command.substring(5));
