@@ -18,7 +18,7 @@ public class Main {
                 String path = command.substring(3).trim();
 
                 if (path.equals("~") || path.isEmpty()) {
-                    path = System.getProperty("user.home");
+                    path = System.getenv("HOME");
                 }
 
                 File newDir = new File(path);
