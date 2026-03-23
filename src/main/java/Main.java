@@ -27,6 +27,10 @@ public class Main {
                     newDir = new File(currentDir, path);
                 }
 
+                if (!newDir.exists()) {
+                    System.out.println("cd: " + path + ": No such file or directory");
+                }
+
                 currentDir = newDir.getAbsoluteFile();
                 continue;
             }
