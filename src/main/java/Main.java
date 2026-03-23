@@ -16,7 +16,7 @@ public class Main {
 
             if (command.startsWith("type ")) {
                 String cmd = command.substring(5);
-                if (cmd.equals("echo") || cmd.equals("exit") || cmd.equals("type") || cmd.equals("pwd")) {
+                if (cmd.equals("echo") || cmd.equals("exit") || cmd.equals("type") || cmd.equals("pwd") || cmd.equals("cd")) {
                     System.out.println(cmd + " is a shell builtin");
                     continue;
                 } 
@@ -83,7 +83,7 @@ public class Main {
                     newDir = new File(currentDir, path);
                 }
 
-                currentDir = newDir.getAbsoluteFile(); // <-- change this
+                currentDir = newDir.getAbsoluteFile(); 
                 continue;
             }
 
