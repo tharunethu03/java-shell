@@ -32,9 +32,33 @@ public class Main {
                     }
                 }
 
-                if (!found) {
+                String[] parts = command.split(" ");
+                String argcmd = parts[0];
+
+                File executable = null;
+
+                for(String dir : paths) {
+                    File file = new File(dir, argcmd);
+
+                    if (file.exists() && file.canExecute()) {
+                        executable = file;
+                        break;
+                    }
+                }
+
+                if (executable != null) {
+                    try {
+                        ProcessBuilder pb = new ProcessBuilder(parts);
+                        pb.inheritIO();
+                        Process process = pb.start();
+                        process.waitFor();
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
+                }
+
+                if (!found && executable == null) {
                     System.out.println(cmd + ": not found");
-                    
                 }
 
                 continue;
