@@ -93,6 +93,10 @@ public class Main {
                 continue;
             }
 
+            ProcessBuilder pb = new ProcessBuilder(parts);
+            pb.directory(currentDir);
+            pb.inheritIO();
+
             if (command.equals("exit")) {
                 break;   
             }
