@@ -61,6 +61,7 @@ public class Main {
                         pb.inheritIO();
                         Process process = pb.start();
                         process.waitFor();
+                        continue;
                     } catch (Exception e) {
                         e.printStackTrace();
                     }
