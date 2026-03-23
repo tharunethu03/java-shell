@@ -67,8 +67,27 @@ public class Main {
                 }
             } 
 
+            File currentDir = new File(System.getProperty("user.dir"));
+
+            if (command.startsWith("cd ")) {
+                String path = command.substring(3).trim();
+
+                File newDir = new File(path);
+
+                if (newDir.exists() && newDir.isDirectory()) {
+                    currentDir = newDir.getCanonicalFile();
+                } else {
+                    System.out.println("cd: "+ path + ":No such file or directory");
+                }
+                continue;
+
+                // if (!newDir.isAbsolute()) {
+                //     newDir = new File(currentDir, path);
+                // }
+            }
+
             if (command.equals("pwd")) {
-                System.out.println(System.getProperty("user.dir"));
+                System.out.println(currentDir);
                 continue;
             }
 
