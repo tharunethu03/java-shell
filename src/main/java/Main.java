@@ -73,20 +73,18 @@ public class Main {
             if (command.startsWith("cd ")) {
                 String path = command.substring(3).trim();
 
+                if (path.equals("~") || path.isEmpty()) {
+                    path = System.getProperty("user.home");
+                }
+
                 File newDir = new File(path);
 
                 if (!newDir.isAbsolute()) {
                     newDir = new File(currentDir, path);
                 }
 
-               
-                    currentDir = newDir.getAbsoluteFile();
-               
-                   
-                
+                currentDir = newDir.getAbsoluteFile(); // <-- change this
                 continue;
-
-                
             }
 
             if (command.equals("pwd")) {
