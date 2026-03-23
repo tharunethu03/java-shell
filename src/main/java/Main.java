@@ -80,7 +80,7 @@ public class Main {
                 }
 
                
-                    currentDir = newDir.getCanonicalFile();
+                    currentDir = newDir.getAbsoluteFile();
                
                    
                 
