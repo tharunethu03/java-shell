@@ -16,6 +16,7 @@ public class Main {
                 } else {
                     System.out.println(cmd + ": not found");
                 }
+                continue;
             }
 
             if (command.equals("exit")) {
