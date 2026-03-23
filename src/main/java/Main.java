@@ -33,7 +33,7 @@ public class Main {
                 }
 
                 if (!found) {
-                    System.out.println(cmd + " : not found");
+                    System.out.println(cmd + ": not found");
                     
                 }
 
