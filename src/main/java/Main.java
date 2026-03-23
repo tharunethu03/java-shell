@@ -15,10 +15,10 @@ public class Main {
 
             if (command.startsWith("echo ")) {
                 System.out.println(command.substring(5));
-                break;
+            }else{
+                System.out.println(command + ": command not found");
             }
 
-            System.out.println(command + ": command not found");
         }
     }
 }
