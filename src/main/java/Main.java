@@ -13,9 +13,15 @@ public class Main {
                 break;   
             }
 
-            if (command.startsWith("echo ")) {
+            if (command.startsWith("type ")) {
+                if (command.endsWith(" echo")) {
+                    System.out.println(command.substring(5, 0 ) + "is a shell builtin");
+                } else if (command.endsWith(" exit")) {
+                    System.out.println(command.substring(5, 0 ) + "is a shell builtin");
+                }
+            } else if (command.startsWith("echo ")) {
                 System.out.println(command.substring(5));
-            }else{
+            } else{
                 System.out.println(command + ": command not found");
             }
 
