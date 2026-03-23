@@ -16,6 +16,7 @@ public class Main {
 
             if (command.startsWith("cd ")) {
                 String path = command.substring(3).trim();
+                System.err.println("DEBUG cd called, path=" + path);
 
                 if (path.equals("~") || path.isEmpty()) {
                     path = System.getProperty("user.home");
@@ -28,6 +29,7 @@ public class Main {
                 }
 
                 currentDir = newDir.getAbsoluteFile(); 
+                System.err.println("DEBUG currentDir after cd=" + currentDir);
                 continue;
             }
 
