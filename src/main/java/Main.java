@@ -79,10 +79,10 @@ public class Main {
                     newDir = new File(currentDir, path);
                 }
 
-                if (newDir.exists() && newDir.isDirectory()) {
+                if (newDir.isDirectory()) {
                     currentDir = newDir.getCanonicalFile();
                 } else {
-                    System.out.println("cd: "+ path + ":No such file or directory");
+                    System.out.println("cd: "+ path + ": No such file or directory");
                 }
                 continue;
 
