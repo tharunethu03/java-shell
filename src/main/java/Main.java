@@ -9,6 +9,15 @@ public class Main {
             System.out.print("$ ");
             String command = scanner.nextLine();
 
+            if (command.startsWith("type ")) {
+                String cmd = command.substring(5);
+                if (cmd.equals("echo") || cmd.equals("exit") || cmd.equals("type")) {
+                    System.out.println(cmd + " is a shell builtin");
+                } else {
+                    System.out.println(cmd + ": not found");
+                }
+            }
+
             if (command.equals("exit")) {
                 break;   
             }
@@ -19,14 +28,7 @@ public class Main {
                 System.out.println(command + ": command not found");
             }
 
-            if (command.startsWith("type ")) {
-                String cmd = command.substring(5);
-                if (cmd.equals("echo") || cmd.equals("exit") || cmd.equals("type")) {
-                    System.out.println(cmd + " is a shell builtin");
-                } else {
-                    System.out.println(cmd + ": not found");
-                }
-            }
+            
             
         }
     }
