@@ -67,9 +67,7 @@ public class Main {
                 }
             } 
 
-            if (command.equals("pwd")) {
-                System.out.println(pathEnv);
-            }
+            
 
             if (command.equals("exit")) {
                 break;   
