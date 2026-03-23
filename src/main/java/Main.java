@@ -14,6 +14,23 @@ public class Main {
             String pathEnv = System.getenv("PATH");
             String[] paths = pathEnv.split(File.pathSeparator);
 
+            if (command.startsWith("cd ")) {
+                String path = command.substring(3).trim();
+
+                if (path.equals("~") || path.isEmpty()) {
+                    path = System.getProperty("user.home");
+                }
+
+                File newDir = new File(path);
+
+                if (!newDir.isAbsolute()) {
+                    newDir = new File(currentDir, path);
+                }
+
+                currentDir = newDir.getAbsoluteFile(); 
+                continue;
+            }
+
             if (command.startsWith("type ")) {
                 String cmd = command.substring(5);
                 if (cmd.equals("echo") || cmd.equals("exit") || cmd.equals("type") || cmd.equals("pwd") || cmd.equals("cd")) {
@@ -70,22 +87,7 @@ public class Main {
             } 
 
 
-            if (command.startsWith("cd ")) {
-                String path = command.substring(3).trim();
-
-                if (path.equals("~") || path.isEmpty()) {
-                    path = System.getProperty("user.home");
-                }
-
-                File newDir = new File(path);
-
-                if (!newDir.isAbsolute()) {
-                    newDir = new File(currentDir, path);
-                }
-
-                currentDir = newDir.getAbsoluteFile(); 
-                continue;
-            }
+            
 
             if (command.equals("pwd")) {
                 System.out.println(currentDir.getAbsolutePath());
