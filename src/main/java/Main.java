@@ -31,6 +31,8 @@ public class Main {
                 continue;
             }
 
+            
+
             if (command.startsWith("type ")) {
                 String cmd = command.substring(5);
                 if (cmd.equals("echo") || cmd.equals("exit") || cmd.equals("type") || cmd.equals("pwd") || cmd.equals("cd")) {
@@ -77,6 +79,8 @@ public class Main {
             if (executable != null) {
                 try {
                     ProcessBuilder pb = new ProcessBuilder(parts);
+            pb.directory(currentDir);
+
                     pb.inheritIO();
                     Process process = pb.start();
                     process.waitFor();
@@ -90,7 +94,7 @@ public class Main {
             
 
             if (command.equals("pwd")) {
-                System.out.println(currentDir.getAbsolutePath());
+                System.out.println(currentDir);
                 continue;
             }
 
