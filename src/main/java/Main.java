@@ -67,11 +67,6 @@ public class Main {
                 }
             } 
 
-            if (command.equals("pwd")) {
-                System.out.println(System.getProperty("user.dir"));
-                continue;
-            }
-
             File currentDir = new File(System.getProperty("user.dir"));
 
             if (command.startsWith("cd ")) {
@@ -91,7 +86,10 @@ public class Main {
                 // }
             }
 
-            
+            if (command.equals("pwd")) {
+                System.out.println(currentDir.getAbsolutePath());
+                continue;
+            }
 
             if (command.equals("exit")) {
                 break;   
