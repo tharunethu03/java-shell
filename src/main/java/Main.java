@@ -79,11 +79,11 @@ public class Main {
                     newDir = new File(currentDir, path);
                 }
 
-                if (newDir.isDirectory()) {
+               
                     currentDir = newDir.getCanonicalFile();
-                } else {
-                    System.out.println("cd: "+ path + ": No such file or directory");
-                }
+               
+                   
+                
                 continue;
 
                 
