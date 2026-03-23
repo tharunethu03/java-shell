@@ -5,6 +5,8 @@ public class Main {
     public static void main(String[] args) throws Exception {
 
         Scanner scanner = new Scanner(System.in);
+        File currentDir = new File(System.getProperty("user.dir"));
+
 
         while(true){
             System.out.print("$ ");
@@ -67,7 +69,6 @@ public class Main {
                 }
             } 
 
-            File currentDir = new File(System.getProperty("user.dir"));
 
             if (command.startsWith("cd ")) {
                 String path = command.substring(3).trim();
