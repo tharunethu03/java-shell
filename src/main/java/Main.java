@@ -55,17 +55,21 @@ public class Main {
                 }
             }
 
-                if (executable != null) {
-                    try {
-                        ProcessBuilder pb = new ProcessBuilder(parts);
-                        pb.inheritIO();
-                        Process process = pb.start();
-                        process.waitFor();
-                        continue;
-                    } catch (Exception e) {
-                        e.printStackTrace();
-                    }
-                } 
+            if (executable != null) {
+                try {
+                    ProcessBuilder pb = new ProcessBuilder(parts);
+                    pb.inheritIO();
+                    Process process = pb.start();
+                    process.waitFor();
+                    continue;
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            } 
+
+            if (command.equals("pwd")) {
+                System.out.println(paths);
+            }
 
             if (command.equals("exit")) {
                 break;   
