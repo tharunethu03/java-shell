@@ -32,19 +32,28 @@ public class Main {
                     }
                 }
 
-                String[] parts = command.split(" ");
-                String argcmd = parts[0];
+                
 
-                File executable = null;
-
-                for(String dir : paths) {
-                    File file = new File(dir, argcmd);
-
-                    if (file.exists() && file.canExecute()) {
-                        executable = file;
-                        break;
-                    }
+                if (!found) {
+                    System.out.println(cmd + ": not found");
                 }
+
+                continue;
+            }
+
+            String[] parts = command.split(" ");
+            String argcmd = parts[0];
+
+            File executable = null;
+
+            for(String dir : paths) {
+                 File file = new File(dir, argcmd);
+
+                if (file.exists() && file.canExecute()) {
+                    executable = file;
+                    break;
+                }
+            }
 
                 if (executable != null) {
                     try {
@@ -55,14 +64,7 @@ public class Main {
                     } catch (Exception e) {
                         e.printStackTrace();
                     }
-                }
-
-                if (!found && executable == null) {
-                    System.out.println(cmd + ": not found");
-                }
-
-                continue;
-            }
+                } 
 
             if (command.equals("exit")) {
                 break;   
