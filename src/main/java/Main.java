@@ -74,6 +74,10 @@ public class Main {
 
                 File newDir = new File(path);
 
+                if (!newDir.isAbsolute()) {
+                    newDir = new File(currentDir, path);
+                }
+
                 if (newDir.exists() && newDir.isDirectory()) {
                     currentDir = newDir.getCanonicalFile();
                 } else {
@@ -81,9 +85,7 @@ public class Main {
                 }
                 continue;
 
-                // if (!newDir.isAbsolute()) {
-                //     newDir = new File(currentDir, path);
-                // }
+                
             }
 
             if (command.equals("pwd")) {
