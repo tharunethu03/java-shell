@@ -15,6 +15,7 @@ public class Main {
 
             if (command.startsWith("echo ")) {
                 System.out.println(command.substring(5));
+                break;
             }
 
             System.out.println(command + ": command not found");
